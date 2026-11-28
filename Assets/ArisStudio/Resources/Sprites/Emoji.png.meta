@@ -108,6 +108,7 @@ TextureImporter:
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -797,6 +798,35 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      Emoji_Action: -6611379550295428482
+      Emoji_Aggro: -8399433550313846346
+      Emoji_Anxiety: -8514190673697607171
+      Emoji_Balloon_N: 734700004668979344
+      Emoji_Balloon_T: -3424193511897018370
+      Emoji_Bulb_1: -582334758040513974
+      Emoji_Bulb_2: 2793734129704652342
+      Emoji_Chat: 8257613066515447467
+      Emoji_Exclamation_Red: 8043623293556062375
+      Emoji_Exclamation_Yellow: -5057343803441669829
+      Emoji_Heart: 2425206766623913628
+      Emoji_IceCream_Blue: 1909490897029697230
+      Emoji_IceCream_Red: -1113479312103834650
+      Emoji_IceCream_Yellow: 7446050222869252045
+      Emoji_Idea: -6097311218195434960
+      Emoji_Note: 8480017750649092038
+      Emoji_Question_Green: 1841834135632042972
+      Emoji_Question_Red: 8252779638642340288
+      Emoji_Sad: 5105872417998669553
+      Emoji_Shy: -8261988193003253188
+      Emoji_Sigh: 7483220480750720021
+      Emoji_Steam: 2593520475584375506
+      Emoji_Sweat_1: 5495245931883901768
+      Emoji_Sweat_2: -8414050829887362215
+      Emoji_Tear_1: 2600608309789540088
+      Emoji_Tear_2: 3048346286149559745
+      Emoji_Twinkle: -8107933741521039783
+      Emoji_Zzz: -7270817575041114761
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0
