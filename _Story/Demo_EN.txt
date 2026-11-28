@@ -20,7 +20,7 @@ hifumi show
 hifumi emo Action
 // spr state hifumi 03
 hifumi state 03
-hifumi_say 'Oh, Sensei! You're here!'
+hifumi_say 'Oh, Sensei! You\'re here!'
 
 // spr state hifumi 00
 hifumi state 00
