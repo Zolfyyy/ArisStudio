@@ -14,18 +14,15 @@
         "GUID:4d297f54611d29045966af8ad73f58c1",
         "GUID:68765d262e2128e4ab49c983f3411946"
     ],
-    "includePlatforms": [],
-    "excludePlatforms": [
-        "GameCoreScarlett",
-        "GameCoreXboxOne",
-        "Lumin",
-        "PS4",
-        "PS5",
-        "Stadia",
-        "Switch",
-        "tvOS",
-        "XboxOne"
+    "includePlatforms": [
+        "Editor",
+        "WindowsStandalone64",
+        "LinuxStandalone64",
+        "iOS",
+        "Android",
+        "WebGL"
     ],
+    "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,
     "precompiledReferences": [],
