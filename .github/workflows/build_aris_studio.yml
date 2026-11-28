@@ -69,12 +69,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: WebGL
-            targetPlatform: WebGL
-          - platform: Windows
+          # - platform: WebGL
+          #   targetPlatform: WebGL
+          - platform: Windows 64-bit
             targetPlatform: StandaloneWindows64
-          - platform: Android
-            targetPlatform: Android
+          # - platform: Android
+          #   targetPlatform: Android
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
