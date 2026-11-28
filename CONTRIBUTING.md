@@ -7,13 +7,15 @@ Use your best judgment, and feel free to propose changes to this document in a p
 
 ## Table of Contents
 
-- [Code of Conduct](#code-of-conduct "Code of Conduct")
-- [I don't want to read this whole thing, I just have a question!!!](#i-dont-want-to-read-this-whole-thing-i-just-have-a-question "I don't want to read this whole thing, I just have a question!!!")
-- [How to Contribute](#how-to-contribute "How to Contribute")
-  - [Reporting Bugs](#reporting-bugs "Reporting Bugs")
-  - [Requesting Features/Suggesting Enhancements](#requesting-featuressuggesting-enhancements "Requesting Features/Suggesting Enhancements")
-  - [Developing Aris Studio](#developing-aris-studio "Developing Aris Studio")
-  - [Documenting Aris Studio](#documenting-aris-studio "Documenting Aris Studio")
+- [Contributing to Aris Studio](#contributing-to-aris-studio)
+  - [Table of Contents](#table-of-contents)
+  - [Code of Conduct](#code-of-conduct)
+  - [I don't want to read this whole thing, I just have a question!!!](#i-dont-want-to-read-this-whole-thing-i-just-have-a-question)
+  - [How to Contribute](#how-to-contribute)
+    - [Reporting Bugs](#reporting-bugs)
+    - [Requesting Features/Suggesting Enhancements](#requesting-featuressuggesting-enhancements)
+    - [Developing Aris Studio](#developing-aris-studio)
+    - [Documenting Aris Studio](#documenting-aris-studio)
 
 ## Code of Conduct
 
@@ -59,11 +61,11 @@ If Sensei is a Developer and want to contributing code to Aris Studio, please fo
 - We use [Editor Config](https://editorconfig.org/ "Editor Config") to keep code indentation, EOL, etc. persistent. If you're using the following code editor, please install their Editor Config extension.
   - [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig "Visual Studio Code Editor Config extension")
   - [Sublime Text](https://github.com/sindresorhus/editorconfig-sublime#readme "Sublime Text Editor Config extension")
-- Use [Unity 2020.3.39f1](https://unity.com/releases/editor/archive#download-archive-2020 "Unity 2020.3.39f1").
+- Use [Unity 2020.3.49f1](https://unity.com/releases/editor/archive#download-archive-2020 "Unity 2020.3.49f1").
 - Fork and clone [Aris Studio](https://github.com/Tualin14/ArisStudio "Aris Studio") locally.
 - Open Aris Studio in Unity. On the first time, there will be many errors in the console because the Spine runtime isn't present. Why don't we include [Spine](http://esotericsoftware.com/ "Spine") in Aris Studio already? Well, because of [Spine Runtimes License Agreement](http://esotericsoftware.com/spine-runtimes-license "Spine Runtimes License Agreement"), we couldn't do that :(  
 
-  Download and import [spine-unity 3.8 for Unity 2017.1-2020.3](https://esotericsoftware.com/files/runtimes/unity/spine-unity-3.8-2021-11-10.unitypackage "spine-unity 3.8 for Unity 2017.1-2020.3"), don't forget to uncheck "Spine Examples" while importing.
+  Download and import [spine-unity 4.2](https://en.esotericsoftware.com/files/runtimes/unity/spine-unity-4.2-2026-10-29.unitypackage "spine-unity 4.2"), don't forget to uncheck "Spine Examples" while importing.
 - Start your journey developing Aris Studio! :)  
   To know more about Aris Studio architecture and how to contributing on those field, visit [Aris Studio Documentation - Contribute section](https://as.t14.me/en/docs/category/contribute "Aris Studio Documentation - Contribute section").
 
