@@ -6,6 +6,7 @@ on:
 
 env:
   UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+  SPINE_VERSION: "3.8"
 
 jobs:
 
@@ -16,12 +17,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
         
-      - name: Clone Spine
-        run: |
-          svn co https://github.com/EsotericSoftware/spine-runtimes/branches/3.8/spine-unity/Assets/Spine Assets/Spine
-          rm -rf Assets/Spine/.svn
-          svn co https://github.com/EsotericSoftware/spine-runtimes/branches/3.8/spine-csharp/src Assets/Spine/Runtime/spine-csharp
-
       - name: Create LFS file list
         run: git lfs ls-files -l | cut -d' ' -f1 | sort > .lfs-assets-id
 
@@ -37,6 +32,14 @@ jobs:
           git lfs pull
           git add .
           git reset --hard
+
+      - name: Clone Spine
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse --branch "$SPINE_VERSION" https://github.com/EsotericSoftware/spine-runtimes.git "$RUNNER_TEMP/spine-runtimes"
+          git -C "$RUNNER_TEMP/spine-runtimes" sparse-checkout set spine-unity/Assets/Spine spine-csharp/src
+          mkdir -p Assets/Spine/Runtime/spine-csharp
+          cp -a "$RUNNER_TEMP/spine-runtimes/spine-unity/Assets/Spine/." Assets/Spine/
+          cp -a "$RUNNER_TEMP/spine-runtimes/spine-csharp/src/." Assets/Spine/Runtime/spine-csharp/
 
       - name: Restore Library cache
         uses: actions/cache@v6
@@ -70,12 +73,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
                 
-      - name: Clone Spine
-        run: |
-          svn co https://github.com/EsotericSoftware/spine-runtimes/branches/3.8/spine-unity/Assets/Spine Assets/Spine
-          rm -rf Assets/Spine/.svn
-          svn co https://github.com/EsotericSoftware/spine-runtimes/branches/3.8/spine-csharp/src Assets/Spine/Runtime/spine-csharp
-
       - name: Create LFS file list
         run: git lfs ls-files -l | cut -d' ' -f1 | sort > .lfs-assets-id
 
@@ -91,6 +88,14 @@ jobs:
           git lfs pull
           git add .
           git reset --hard
+
+      - name: Clone Spine
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse --branch "$SPINE_VERSION" https://github.com/EsotericSoftware/spine-runtimes.git "$RUNNER_TEMP/spine-runtimes"
+          git -C "$RUNNER_TEMP/spine-runtimes" sparse-checkout set spine-unity/Assets/Spine spine-csharp/src
+          mkdir -p Assets/Spine/Runtime/spine-csharp
+          cp -a "$RUNNER_TEMP/spine-runtimes/spine-unity/Assets/Spine/." Assets/Spine/
+          cp -a "$RUNNER_TEMP/spine-runtimes/spine-csharp/src/." Assets/Spine/Runtime/spine-csharp/
 
       - name: Restore Library cache
         uses: actions/cache@v6
@@ -120,12 +125,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
      
-      - name: Clone Spine
-        run: |
-          svn co https://github.com/EsotericSoftware/spine-runtimes/branches/3.8/spine-unity/Assets/Spine Assets/Spine
-          rm -rf Assets/Spine/.svn
-          svn co https://github.com/EsotericSoftware/spine-runtimes/branches/3.8/spine-csharp/src Assets/Spine/Runtime/spine-csharp
-
       - name: Create LFS file list
         run: git lfs ls-files -l | cut -d' ' -f1 | sort > .lfs-assets-id
 
@@ -141,6 +140,14 @@ jobs:
           git lfs pull
           git add .
           git reset --hard
+
+      - name: Clone Spine
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse --branch "$SPINE_VERSION" https://github.com/EsotericSoftware/spine-runtimes.git "$RUNNER_TEMP/spine-runtimes"
+          git -C "$RUNNER_TEMP/spine-runtimes" sparse-checkout set spine-unity/Assets/Spine spine-csharp/src
+          mkdir -p Assets/Spine/Runtime/spine-csharp
+          cp -a "$RUNNER_TEMP/spine-runtimes/spine-unity/Assets/Spine/." Assets/Spine/
+          cp -a "$RUNNER_TEMP/spine-runtimes/spine-csharp/src/." Assets/Spine/Runtime/spine-csharp/
 
       - name: Restore Library cache
         uses: actions/cache@v6
@@ -170,12 +177,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
       
-      - name: Clone Spine
-        run: |
-          svn co https://github.com/EsotericSoftware/spine-runtimes/branches/3.8/spine-unity/Assets/Spine Assets/Spine
-          rm -rf Assets/Spine/.svn
-          svn co https://github.com/EsotericSoftware/spine-runtimes/branches/3.8/spine-csharp/src Assets/Spine/Runtime/spine-csharp
-
       - name: Create LFS file list
         run: git lfs ls-files -l | cut -d' ' -f1 | sort > .lfs-assets-id
 
@@ -191,6 +192,14 @@ jobs:
           git lfs pull
           git add .
           git reset --hard
+
+      - name: Clone Spine
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse --branch "$SPINE_VERSION" https://github.com/EsotericSoftware/spine-runtimes.git "$RUNNER_TEMP/spine-runtimes"
+          git -C "$RUNNER_TEMP/spine-runtimes" sparse-checkout set spine-unity/Assets/Spine spine-csharp/src
+          mkdir -p Assets/Spine/Runtime/spine-csharp
+          cp -a "$RUNNER_TEMP/spine-runtimes/spine-unity/Assets/Spine/." Assets/Spine/
+          cp -a "$RUNNER_TEMP/spine-runtimes/spine-csharp/src/." Assets/Spine/Runtime/spine-csharp/
 
       - name: Restore Library cache
         uses: actions/cache@v6
