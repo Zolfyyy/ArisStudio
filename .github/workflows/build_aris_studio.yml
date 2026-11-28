@@ -61,16 +61,24 @@ jobs:
           name: Test results (all modes)
           path: ${{ steps.testRunner.outputs.artifactsPath }}
 
-  buildWebGL:
+  build:
     needs: testRunner
-    name: Build for WebGL 🖥️
+    name: Build for ${{ matrix.platform }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      matrix:
+        include:
+          - platform: WebGL
+            targetPlatform: WebGL
+          - platform: Windows
+            targetPlatform: StandaloneWindows64
+          - platform: Android
+            targetPlatform: Android
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
-                
+
       - name: Create LFS file list
         run: git lfs ls-files -l | cut -d' ' -f1 | sort > .lfs-assets-id
 
@@ -99,122 +107,20 @@ jobs:
         uses: actions/cache@v6
         with:
           path: Library
-          key: Library-build-WebGL
+          key: Library-build-${{ matrix.targetPlatform }}
           restore-keys: |
             Library-build-
             Library-
 
-      - uses: game-ci/unity-builder@v5
-        with:
-          targetPlatform: WebGL
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: build-WebGL
-          path: build/WebGL
-
-  buildWindows:
-    needs: testRunner
-    name: Build for Windows 🖥️
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-     
-      - name: Create LFS file list
-        run: git lfs ls-files -l | cut -d' ' -f1 | sort > .lfs-assets-id
-
-      - name: Restore LFS cache
-        uses: actions/cache@v6
-        id: lfs-cache
-        with:
-          path: .git/lfs
-          key: ${{ runner.os }}-lfs-${{ hashFiles('.lfs-assets-id') }}
-
-      - name: Git LFS Pull
-        run: |
-          git lfs pull
-          git add .
-          git reset --hard
-
-      - name: Clone Spine
-        run: |
-          git clone --depth 1 --filter=blob:none --sparse --branch "$SPINE_VERSION" https://github.com/EsotericSoftware/spine-runtimes.git "$RUNNER_TEMP/spine-runtimes"
-          git -C "$RUNNER_TEMP/spine-runtimes" sparse-checkout set spine-unity/Assets/Spine spine-csharp/src
-          mkdir -p Assets/Spine/Runtime/spine-csharp
-          cp -a "$RUNNER_TEMP/spine-runtimes/spine-unity/Assets/Spine/." Assets/Spine/
-          cp -a "$RUNNER_TEMP/spine-runtimes/spine-csharp/src/." Assets/Spine/Runtime/spine-csharp/
-
-      - name: Restore Library cache
-        uses: actions/cache@v6
-        with:
-          path: Library
-          key: Library-build-StandaloneWindows64
-          restore-keys: |
-            Library-build-
-            Library-
+      - name: Clear Java options
+        if: matrix.targetPlatform == 'Android'
+        run: echo "JAVA_TOOL_OPTIONS=" >> "$GITHUB_ENV"
 
       - uses: game-ci/unity-builder@v5
         with:
-          targetPlatform: StandaloneWindows64
+          targetPlatform: ${{ matrix.targetPlatform }}
 
       - uses: actions/upload-artifact@v7
         with:
-          name: build-StandaloneWindows64
-          path: build/StandaloneWindows64
-
-  buildAndroid:
-    needs: testRunner
-    name: Build for Android 📱
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-      
-      - name: Create LFS file list
-        run: git lfs ls-files -l | cut -d' ' -f1 | sort > .lfs-assets-id
-
-      - name: Restore LFS cache
-        uses: actions/cache@v6
-        id: lfs-cache
-        with:
-          path: .git/lfs
-          key: ${{ runner.os }}-lfs-${{ hashFiles('.lfs-assets-id') }}
-
-      - name: Git LFS Pull
-        run: |
-          git lfs pull
-          git add .
-          git reset --hard
-
-      - name: Clone Spine
-        run: |
-          git clone --depth 1 --filter=blob:none --sparse --branch "$SPINE_VERSION" https://github.com/EsotericSoftware/spine-runtimes.git "$RUNNER_TEMP/spine-runtimes"
-          git -C "$RUNNER_TEMP/spine-runtimes" sparse-checkout set spine-unity/Assets/Spine spine-csharp/src
-          mkdir -p Assets/Spine/Runtime/spine-csharp
-          cp -a "$RUNNER_TEMP/spine-runtimes/spine-unity/Assets/Spine/." Assets/Spine/
-          cp -a "$RUNNER_TEMP/spine-runtimes/spine-csharp/src/." Assets/Spine/Runtime/spine-csharp/
-
-      - name: Restore Library cache
-        uses: actions/cache@v6
-        with:
-          path: Library
-          key: Library-build-Android
-          restore-keys: |
-            Library-build-
-            Library-
-
-      - uses: game-ci/unity-builder@v5
-        env:
-          JAVA_TOOL_OPTIONS: ""
-        with:
-          targetPlatform: Android
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: build-Android
-          path: build/Android
+          name: build-${{ matrix.targetPlatform }}
+          path: build/${{ matrix.targetPlatform }}
