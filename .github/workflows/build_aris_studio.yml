@@ -116,7 +116,7 @@ jobs:
         if: matrix.targetPlatform == 'Android'
         run: echo "JAVA_TOOL_OPTIONS=" >> "$GITHUB_ENV"
 
-      - uses: game-ci/unity-builder@v5
+      - uses: game-ci/unity-builder@v6
         with:
           targetPlatform: ${{ matrix.targetPlatform }}
 
