@@ -51,7 +51,7 @@ jobs:
             Library-test-project-
             Library-
 
-      - uses: game-ci/unity-test-runner@v4.3.2
+      - uses: game-ci/unity-test-runner@v5.0.0-beta.1
         id: testRunner
         with:
           testMode: all
