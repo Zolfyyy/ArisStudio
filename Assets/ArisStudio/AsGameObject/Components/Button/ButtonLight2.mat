@@ -33,7 +33,8 @@ Material:
     - _Length: 0.3
     - _Size: 0.2
     - _Speed: 10
-    - _StartAngle: 330.93484
+    - _StartAngle: 273.36026
     m_Colors:
     - _BorderColor: {r: 32, g: 32, b: 32, a: 1}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1

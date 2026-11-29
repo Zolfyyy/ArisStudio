@@ -84,8 +84,8 @@ namespace ArisStudio.Core
             asDialogueManager = AsDialogueManager.Instance;
             asComponentsManager = AsComponentsManager.Instance;
             asSelectButtonManager = AsSelectButtonManager.Instance;
-            settingsMenu = FindObjectOfType<SettingsMenuUI>();
-            progressStoryButtons = FindObjectsOfType<ProgressStoryButton>();
+            settingsMenu = FindFirstObjectByType<SettingsMenuUI>();
+            progressStoryButtons = FindObjectsByType<ProgressStoryButton>(FindObjectsSortMode.None);
         }
 
         private void Update()

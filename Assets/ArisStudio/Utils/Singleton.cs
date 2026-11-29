@@ -17,7 +17,7 @@ namespace ArisStudio.Utils
             {
                 if (instance == null)
                 {
-                    instance = FindObjectOfType<T>();
+                    instance = FindAnyObjectByType<T>();
 
                     if (instance == null)
                     {
@@ -37,7 +37,7 @@ namespace ArisStudio.Utils
         {
             if (instance == null)
             {
-                instance = FindObjectOfType<T>();
+                instance = FindAnyObjectByType<T>();
 
                 if (instance == null)
                     instance = this as T;
