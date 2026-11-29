@@ -55,6 +55,7 @@ jobs:
         id: testRunner
         with:
           testMode: all
+          containerRegistryImageVersion: 4
 
       - uses: actions/upload-artifact@v7
         with:
@@ -119,6 +120,7 @@ jobs:
       - uses: game-ci/unity-builder@v6
         with:
           targetPlatform: ${{ matrix.targetPlatform }}
+          containerRegistryImageVersion: 4
 
       - uses: actions/upload-artifact@v7
         with:
