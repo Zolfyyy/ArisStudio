@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3193762612416162679}
   - component: {fileID: 3193762612416162678}
   - component: {fileID: 3193762612416162677}
+  - component: {fileID: 502047889427907569}
   m_Layer: 0
   m_Name: -100 MainCamera
   m_TagString: MainCamera
@@ -26,12 +27,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3193762612416162673}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 10.8, z: -100}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &3193762612416162679
 Camera:
@@ -42,19 +44,27 @@ Camera:
   m_GameObject: {fileID: 3193762612416162673}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 3
-  m_BackGroundColor: {r: 0.9150943, g: 0.9150943, b: 0.9150943, a: 1}
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
   m_SensorSize: {x: 36, y: 24}
   m_LensShift: {x: 0, y: 0}
-  m_FocalLength: 50
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0
+    x: 0.041666664
     y: 0
-    width: 1
+    width: 0.9166667
     height: 1
   near clip plane: 0.01
   far clip plane: 200
@@ -97,3 +107,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   material: {fileID: 2100000, guid: bfe3e963e4582f24fb12ead69c6d9b34, type: 2}
+--- !u!114 &502047889427907569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3193762612416162673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a080996df98a934438e17c3853e2010a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  startLetterboxAspectRatio: 2.2222223
+  endLetterboxAspectRatio: 2.3333333
+  referenceResolution: {x: 1200, y: 720}
+  letterboxWidth: 100
