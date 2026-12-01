@@ -15,6 +15,10 @@ namespace ArisStudio.AsGameObject
     {
         [SerializeField]
         private GameObject asCharacterBase;
+
+        [SerializeField]
+        private GameObject targetContainer;
+
         private Material defaultMaterial,
             communicationMaterial;
 
@@ -113,7 +117,7 @@ namespace ArisStudio.AsGameObject
         {
             GameObject sprCharBaseClone = Instantiate(
                 asCharacterBase,
-                asCharacterBase.transform.parent,
+                targetContainer.transform,
                 true
             );
             sprCharBaseClone.name = nameId;

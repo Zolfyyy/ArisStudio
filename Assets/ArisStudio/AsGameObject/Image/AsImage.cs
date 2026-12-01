@@ -6,6 +6,13 @@ namespace ArisStudio.AsGameObject.Image
 {
     public class AsImage : MonoBehaviour, IAsImageState, IAsImageMovement
     {
+        public enum ImageType
+        {
+            Background,
+            Midground,
+            Foreground
+        }
+
         private RawImage rawImage;
 
         private const float ShowHideDuration = 0.5f;
@@ -18,19 +25,22 @@ namespace ArisStudio.AsGameObject.Image
             return asImage;
         }
 
-        public void AsImageInit(Texture2D tex, int imageTypeIndex)
+        public void AsImageInit(Texture2D tex, ImageType imageType)
         {
             rawImage = GetComponent<RawImage>();
             rawImage.texture = tex;
 
-            // 0:bg, 1:mg, 2:fg
-            rawImage.rectTransform.sizeDelta = imageTypeIndex switch
+            rawImage.rectTransform.sizeDelta = imageType switch
             {
-                2 => new Vector2(tex.width, tex.height),
-                1 => new Vector2(tex.width / 1.55f, tex.height / 1.55f),
-                _ => new Vector2(tex.width * 1.6f, tex.height * 1.6f)
+                ImageType.Foreground => new Vector2(tex.width, tex.height),
+                ImageType.Midground => new Vector2(tex.width / 1.55f, tex.height / 1.55f),
+                _ => new Vector2(tex.width, tex.height)
             };
-            if (imageTypeIndex == 1) Y(112);
+
+            if (imageType is ImageType.Midground)
+            {
+                Y(112);
+            }
 
             StateInit();
             MovementInit();

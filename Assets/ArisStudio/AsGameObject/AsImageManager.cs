@@ -44,31 +44,30 @@ namespace ArisStudio.AsGameObject
             StartCoroutine(CreateAsImage(asImageLoadCommand[2], asImageLoadCommand[3], imageType));
         }
 
-        private IEnumerator CreateAsImage(string nameId, string imageName, string imageType)
+        private IEnumerator CreateAsImage(string nameId, string imageName, string imageTypeStr)
         {
             GameObject imageListBase;
             string imagePath;
-            // 0:bg, 1:mg, 2:fg
-            int imageTypeIndex;
+            AsImage.ImageType imageType;
 
-            switch (imageType)
+            switch (imageTypeStr)
             {
                 case "fg":
                 case "foreground":
                     imageListBase = foregroundListBase;
                     imagePath = SettingsManager.Instance.currentForegroundPath;
-                    imageTypeIndex = 2;
+                    imageType = AsImage.ImageType.Foreground;
                     break;
                 case "mg":
                 case "midground":
                     imageListBase = midgroundListBase;
                     imagePath = SettingsManager.Instance.currentMidgroundPath;
-                    imageTypeIndex = 1;
+                    imageType = AsImage.ImageType.Midground;
                     break;
                 default:
                     imageListBase = backgroundListBase;
                     imagePath = SettingsManager.Instance.currentBackgroundPath;
-                    imageTypeIndex = 0;
+                    imageType = AsImage.ImageType.Background;
                     break;
             }
 
@@ -81,11 +80,18 @@ namespace ArisStudio.AsGameObject
             yield return www.SendWebRequest();
 
             var asImage = AsImage.GetAsImage(imageGo.gameObject);
-            asImage.AsImageInit(DownloadHandlerTexture.GetContent(www), imageTypeIndex);
+            asImage.AsImageInit(DownloadHandlerTexture.GetContent(www), imageType);
+
+            if (imageType is AsImage.ImageType.Background)
+            {
+                imageGo.rectTransform.anchoredPosition = new(0, 0);
+                imageGo.rectTransform.anchorMin = new(0.5f, 0.5f);
+                imageGo.rectTransform.anchorMax = new(0.5f, 0.5f);
+            }
 
             imageList.Add(nameId, asImage);
 
-            DebugConsole.Instance.PrintLoadLog(imageType, nameId, imageName);
+            DebugConsole.Instance.PrintLoadLog(imageTypeStr, nameId, imageName);
         }
 
         # endregion // Load Image
