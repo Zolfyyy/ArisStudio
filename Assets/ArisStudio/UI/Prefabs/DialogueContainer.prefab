@@ -277,7 +277,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 18, y: 16}
+  m_AnchoredPosition: {x: 18, y: 14}
   m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &3934287130815552646
@@ -416,6 +416,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5310713416548668738}
   - component: {fileID: 790251659559665845}
+  - component: {fileID: 3808754149090148696}
   m_Layer: 5
   m_Name: DialogueTextContent
   m_TagString: Untagged
@@ -469,6 +470,23 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &3808754149090148696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022776403899046272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cc80b4856f044309becaf2d80ae9891, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ArisStudio::ArisStudio.Utils.UI.AspectRatioAwareLayoutGroupAdjuster
+  minAspectRatio: 2.2222223
+  maxAspectRatio: 2.3333333
+  layoutGroupProperty: 3
+  minValue: 0
+  maxValue: 36
 --- !u!1 &1554612316108087755
 GameObject:
   m_ObjectHideFlags: 0
@@ -920,7 +938,7 @@ MonoBehaviour:
   minAspectRatio: 2.2222223
   maxAspectRatio: 2.3333333
   minSizeDelta: {x: 0, y: 430}
-  maxSizeDelta: {x: 0, y: 418}
+  maxSizeDelta: {x: 0, y: 413}
   sizeDeltaAxis: 1
 --- !u!1 &7145371853519148872
 GameObject:
@@ -1036,8 +1054,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 190, y: -96}
-  m_SizeDelta: {x: 91.39, y: 96}
+  m_AnchoredPosition: {x: 190, y: -92}
+  m_SizeDelta: {x: 0, y: 92}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &3987283628725851546
 CanvasRenderer:
@@ -1364,7 +1382,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 12}
+  m_SizeDelta: {x: 0, y: 10}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &8293865084067543320
 GameObject:
