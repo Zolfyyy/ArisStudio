@@ -14,7 +14,7 @@
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "e042fd8b31109ceae166c1ccca024842279054df"
+      "hash": "5927c44efb5b94279f40ccf91781c20d8ebcca7b"
     },
     "com.unity.2d.sprite": {
       "version": "1.0.0",
