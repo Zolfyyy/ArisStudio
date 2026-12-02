@@ -104,6 +104,13 @@
         "com.unity.modules.imgui": "1.0.0"
       }
     },
+    "com.yamldotnet.uni": {
+      "version": "13.2.0",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://package.openupm.com"
+    },
     "com.yasirkula.simplefilebrowser": {
       "version": "https://github.com/yasirkula/UnitySimpleFileBrowser.git",
       "depth": 0,
