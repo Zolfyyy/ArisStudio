@@ -1,11 +1,11 @@
-#if UNITY_EDITOR
+using ArisStudio.Utils;
 using UnityEditor;
 using UnityEngine;
 
-namespace ArisStudio.Utils.CustomEditors
+namespace ArisStudio.Editors.Utils
 {
     [CustomEditor(typeof(ScreenshotUtility))]
-    public class ScreenshotUtilityEditor : Editor
+    sealed class ScreenshotUtilityEditor : Editor
     {
         ScreenshotUtility screenshotUtility => (ScreenshotUtility)target;
 
@@ -22,4 +22,3 @@ namespace ArisStudio.Utils.CustomEditors
         }
     }
 }
-#endif // UNITY_EDITOR
