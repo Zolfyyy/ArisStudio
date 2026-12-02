@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using ArisStudio.Core;
-using ArisStudio.UI;
+using ArisStudio.UI.Controller;
 using ArisStudio.Utils;
 using KoganeUnityLib;
 using UnityEngine;
@@ -9,15 +9,13 @@ namespace ArisStudio.AsGameObject
 {
     public class AsDialogueManager : Singleton<AsDialogueManager>
     {
-        [SerializeField] CanvasGroup m_DialogueContainer, m_DefaultText;
-        [SerializeField] TMP_Typewriter m_MiddleText, m_BottomText, m_NameText, m_GroupText, m_ContentText;
-        [SerializeField] DialogueIndicatorAnimation m_Indicator;
+        [SerializeField] private StoryDialogue _storyDialogue;
+        [SerializeField] TMP_Typewriter m_MiddleText, m_BottomText;
 
         List<TMP_Typewriter> currentlyTyping = new List<TMP_Typewriter>(); // store TMP that currently typing.
 
         void Start()
         {
-            m_DialogueContainer.gameObject.SetActive(false); // hide dialogue panel
         }
 
         /// <summary>
@@ -25,17 +23,13 @@ namespace ArisStudio.AsGameObject
         /// </summary>
         public void AsDialogueInit()
         {
-            m_DialogueContainer.gameObject.SetActive(true);
+            m_MiddleText.transform.parent.gameObject.SetActive(true);
+            m_BottomText.transform.parent.gameObject.SetActive(true);
 
             m_MiddleText.m_TMP_Text.text = "";
             m_MiddleText.gameObject.SetActive(false);
             m_BottomText.m_TMP_Text.text = "";
             m_BottomText.gameObject.SetActive(false);
-
-            m_NameText.m_TMP_Text.text = "";
-            m_GroupText.m_TMP_Text.text = "";
-            m_ContentText.m_TMP_Text.text = "";
-            m_DefaultText.gameObject.SetActive(false);
         }
 
         /// <summary>
@@ -47,15 +41,14 @@ namespace ArisStudio.AsGameObject
         {
             MainManager.Instance.IsTyping = true;
             currentlyTyping.Add(tmp_typewriter);
-            m_Indicator.StopAnimate();
 
             tmp_typewriter.Play
             (
-                text        : text.Replace("<br>", "\n"),
-                speed       : SettingsManager.Instance.currentTypingSpeed,
-                onComplete  : () => {
+                text: text.Replace("<br>", "\n"),
+                speed: SettingsManager.Instance.currentTypingSpeed,
+                onComplete: () =>
+                {
                     MainManager.Instance.IsTyping = false;
-                    m_Indicator.StartAnimate();
                 },
                 // ルビがある行とない行で高さが変動しないようにするにはtrue
                 fixedLineHeight: false,
@@ -73,37 +66,44 @@ namespace ArisStudio.AsGameObject
                 typewriter.Skip();
 
             currentlyTyping.Clear();
+
+            if (_storyDialogue.enabled)
+            {
+                _storyDialogue.Skip();
+            }
         }
 
         private void SetDefaultDialogueText(string[] asDialogueCommand, int offset = 0)
         {
+            string name = string.Empty;
+            string association = string.Empty;
+            string text = string.Empty;
+
             switch (asDialogueCommand.Length)
             {
                 case 1:
-                    m_NameText.m_TMP_Text.text = "";
-                    m_GroupText.m_TMP_Text.text = "";
-                    m_ContentText.m_TMP_Text.text = "";
                     break;
                 case 2:
-                    m_NameText.m_TMP_Text.text = "";
-                    m_GroupText.m_TMP_Text.text = "";
-                    TypingText(asDialogueCommand[1 + offset], m_ContentText);
+                    text = asDialogueCommand[1 + offset];
                     break;
                 case 3:
-                    m_NameText.m_TMP_Text.text = asDialogueCommand[1 + offset];
-                    m_GroupText.m_TMP_Text.text = "";
-                    TypingText(asDialogueCommand[2 + offset], m_ContentText);
+                    name = asDialogueCommand[1 + offset];
+                    text = asDialogueCommand[2 + offset];
                     break;
                 default:
-                    m_NameText.m_TMP_Text.text = asDialogueCommand[1 + offset];
-                    m_GroupText.m_TMP_Text.text = asDialogueCommand[2 + offset];
-                    TypingText(asDialogueCommand[3 + offset], m_ContentText);
+                    name = asDialogueCommand[1 + offset];
+                    association = asDialogueCommand[2 + offset];
+                    text = asDialogueCommand[3 + offset];
                     break;
             }
+
+            _storyDialogue.gameObject.SetActive(true);
+            _storyDialogue.StartWriting(name, association, text);
         }
 
         private void SetDefaultDialogueTextSize(string size)
         {
+            /*
             m_ContentText.m_TMP_Text.text = "";
             m_ContentText.m_TMP_Text.fontSize = size switch
             {
@@ -112,6 +112,7 @@ namespace ArisStudio.AsGameObject
                 "medium" => 42,
                 _ => m_ContentText.m_TMP_Text.fontSize
             };
+            */
         }
 
         public void AsDialogueCommand(string[] asDialogueCommand)
@@ -135,12 +136,10 @@ namespace ArisStudio.AsGameObject
                 case "t":
                 case "txt":
                 case "tc":
-                    m_DefaultText.gameObject.SetActive(true);
                     SetDefaultDialogueText(asDialogueCommand);
                     break;
 
                 case "th":
-                    m_DefaultText.gameObject.SetActive(true);
                     SetDefaultDialogueText(asDialogueCommand, 1);
                     break;
 
@@ -148,11 +147,11 @@ namespace ArisStudio.AsGameObject
                     switch (asDialogueCommand[1])
                     {
                         case "hide":
-                            m_DialogueContainer.gameObject.SetActive(false);
+                            _storyDialogue.gameObject.SetActive(false);
                             break;
 
                         case "speed": // formerly interval
-                            SettingsManager.Instance.currentTypingSpeed = float.Parse(asDialogueCommand[2]);
+                            _storyDialogue.typeSpeed = float.Parse(asDialogueCommand[2]);
                             break;
 
                         case "size":
